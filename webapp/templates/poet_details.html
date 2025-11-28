@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ poet.name }} - شعران</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+    <style>
+        .poet-header {
+            background: #1a237e;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 20px rgba(26, 35, 126, 0.3);
+        }
+        
+        .poet-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 0 30px 30px;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        .poet-title {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            margin: 0 0 15px 0;
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+        }
+        
+        .poet-subtitle {
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            opacity: 0.95;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .poet-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .poet-bio {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .poet-bio h3 {
+            color: #667eea;
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .poet-bio p {
+            line-height: 1.8;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+        
+        .poems-section {
+            margin-top: 40px;
+        }
+        
+        .poems-title {
+            color: white;
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .did-you-know-section {
+            margin-top: 50px;
+        }
+        
+        .did-you-know-title {
+            color: white;
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .did-you-know-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .did-you-know-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #ffd700;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .did-you-know-card::before {
+            content: '💡';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffd700;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+        }
+        
+        .did-you-know-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.2);
+        }
+        
+        .did-you-know-card h4 {
+            color: #667eea;
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+        
+        .did-you-know-card p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .poem-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .poem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.2);
+        }
+        
+        .poem-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .poem-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #2d3748;
+            white-space: pre-line;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .poet-header {
+                padding: 40px 20px;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .poet-title {
+                font-size: 2.2rem;
+            }
+            
+            .poet-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .poems-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .did-you-know-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .did-you-know-title {
+                font-size: 2rem;
+            }
+            
+            .poems-title {
+                font-size: 2rem;
+            }
+            
+            .poet-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="poet-header">
+            <h1 class="poet-title">{{ poet.name }}</h1>
+            <p class="poet-subtitle">{{ poet.title }}</p>
+        </div>
+        
+        <div class="poet-content">
+            <a href="/" class="back-button">
+                ← العودة للصفحة الرئيسية
+            </a>
+            
+            <div class="poet-bio">
+                <h3>نبذة عن الشاعر</h3>
+                <p>{{ poet.biography }}</p>
+            </div>
+            
+            <div class="poems-section">
+                <h2 class="poems-title">أشعار مختارة</h2>
+                <div class="poems-grid">
+                    {% for poem in poet.poems %}
+                    <div class="poem-card">
+                        <h4 class="poem-title">{{ poem.title }}</h4>
+                        <div class="poem-text">{{ poem.text }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="did-you-know-section">
+                <h2 class="did-you-know-title">هل تعلم؟</h2>
+                <div class="did-you-know-grid">
+                    <div class="did-you-know-card">
+                        <h4>عن المتنبي</h4>
+                        <p>يُعتبر المتنبي أعظم شعراء العربية، وقد قال عن نفسه: "أنا الذي نظر الأعمى إلى أدبي وأسمعت كلماتي من به صمم"</p>
+                    </div>
+                    
+                    <div class="did-you-know-card">
+                        <h4>شاعر الحكمة</h4>
+                        <p>اشتهر المتنبي بأبياته الحكمية التي تُردد حتى اليوم، مثل: "إذا غامرت في شرف مروم فلا تقنع بما دون النجوم"</p>
+                    </div>
+                    
+                    <div class="did-you-know-card">
+                        <h4>رحلاته</h4>
+                        <p>سافر المتنبي إلى بلاد كثيرة وامتدح حكامها، من سيف الدولة في حلب إلى كافور الإخشيدي في مصر</p>
+                    </div>
+                    
+                    <div class="did-you-know-card">
+                        <h4>لقبه</h4>
+                        <p>لُقب بالمتنبي لأنه ادعى النبوة في شبابه، واسمه الحقيقي أحمد بن الحسين الجعفي الكندي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

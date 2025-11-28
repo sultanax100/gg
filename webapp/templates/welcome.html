@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شعران - مرحباً بك</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="welcome-container">
+        <!-- Header with score -->
+        <div class="header">
+            <div class="score-section">
+                <div class="score-icon">🏆</div>
+                <div class="score-number">350</div>
+            </div>
+            <div class="title">
+                <h1>الشاعر الصغير</h1>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Welcome text - Left Side -->
+            <div class="welcome-text">
+                <h2>مرحباً بك في عالم تجمعه</h2>
+                <h3>الحروف و يحييه الإحساس</h3>
+                <p class="subtitle">في كل طفل شاعر، و في كل بيت قصة</p>
+                
+                <!-- Start button -->
+                <a href="/game" class="start-button">ابدأ التعلم</a>
+            </div>
+
+            <!-- Character card - Right Side -->
+            <div class="character-card">
+                <div class="character-image">
+                    <!-- Real boy image -->
+                    <img src="{{ url_for('static', filename='img/boy.png') }}" alt="الشاعر الصغير" class="boy-image">
+                </div>
+                
+                <!-- Navigation arrows -->
+                <div class="navigation-arrows">
+                    <button class="nav-arrow left-arrow">❮</button>
+                    <button class="nav-arrow right-arrow">❯</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arabic pattern background -->
+        <div class="arabic-pattern"></div>
+    </div>
+
+    <script>
+        // No JavaScript needed - using direct link
+    </script>
+</body>
+</html>

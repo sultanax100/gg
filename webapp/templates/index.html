@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شعران - لعبة تعليم الشعر للأطفال</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo">
+                <h1>🎮 الشاعر الصغير</h1>
+                <p>لعبة تعليم الشعر العربي</p>
+            </div>
+            <div class="user-stats">
+                <div class="points-display">
+                    <span class="icon">⭐</span>
+                    <span id="userPoints">0</span>
+                    <span>نقطة</span>
+                </div>
+                <div class="level-display">
+                    <span class="icon">🏆</span>
+                    <span>المستوى: </span>
+                    <span id="userLevel">1</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Menu -->
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>مرحباً بك في عالم الشعر!</h2>
+                <p class="welcome-text">
+                    تعلم الشعر العربي البدوي بطريقة ممتعة وتفاعلية
+                    <br>
+                    اجمع النقاط وافتح الشعراء المشهورين!
+                </p>
+            </div>
+
+            <!-- Game Stages -->
+            <div class="stages-grid">
+                <!-- Stage 1 -->
+                <div class="stage-card" onclick="goToStage(1)">
+                    <div class="stage-icon">📚</div>
+                    <h3>المرحلة الأولى</h3>
+                    <h4>الشاعر الصغير</h4>
+                    <p>تعلم الكلمات والمعاني من التراث البدوي</p>
+                    <div class="stage-activities">
+                        <span> أكمل البيت الشعري</span>
+                        <span> رتب الكلمات</span>
+                    </div>
+                    <button class="stage-button">ابدأ اللعب</button>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="stage-card" onclick="goToStage(2)">
+                    <div class="stage-icon">❤️</div>
+                    <h3>المرحلة الثانية</h3>
+                    <h4>شاعر المشاعر</h4>
+                    <p>الذكاء الاصطناعي يحلل مشاعرك ويقترح أبياتاً</p>
+                    <div class="stage-activities">
+                        <span> عبّر عن مشاعرك</span>
+                        <span> اختر البيت المناسب</span>
+                    </div>
+                    <button class="stage-button">ابدأ اللعب</button>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="stage-card" onclick="goToStage(3)">
+                    <div class="stage-icon">⚔️</div>
+                    <h3>المرحلة الثالثة</h3>
+                    <h4>تحدي الشعر</h4>
+                    <p>تنافس مع الأصدقاء أو الذكاء الاصطناعي</p>
+                    <div class="stage-activities">
+                        <span> اكتب أفضل بيت</span>
+                        <span> احصل على أعلى نقاط</span>
+                    </div>
+                    <button class="stage-button">ابدأ اللعب</button>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="stage-card" onclick="goToStage(4)">
+                    <div class="stage-icon">🎓</div>
+                    <h3>المرحلة الرابعة</h3>
+                    <h4>شاعر الصحراء</h4>
+                    <p>تعلم التشبيه والقافية والوزن</p>
+                    <div class="stage-activities">
+                        <span> تقنيات شعرية</span>
+                        <span> شرح مبسط</span>
+                    </div>
+                    <button class="stage-button">ابدأ اللعب</button>
+                </div>
+            </div>
+
+            <!-- Unlocked Poets Section -->
+            <div class="poets-section">
+                <h2>الشعراء المتاحون</h2>
+                <div id="poetsList" class="poets-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p>© 2025 مشروع شعران - تعليم الشعر العربي بالذكاء الاصطناعي</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!-- <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرحلة الرابعة: شاعر الصحراء</title>
+    <link rel="stylesheet" href="/static/css/game.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="score-header">
+                <span id="score-display">النقاط: 0</span>
+                <h1>شاعر الصحراء 🎓</h1>
+                <button onclick="window.location.href='/'" class="back-btn">← العودة</button>
+            </div>
+        </header>
+        
+        <main>
+            <div id="learning-game">
+                <div class="game-instruction">
+                    <h2>تعلم تقنيات الشعر العربي</h2>
+                    <p>اكتشف أسرار التشبيه والقافية والوزن في الشعر البدوي</p>
+                </div>
+                
+                <div class="lesson-content">
+                    <div class="current-lesson">
+                        <h3 id="lesson-title">التشبيه في الشعر</h3>
+                        <div class="lesson-explanation">
+                            <p id="lesson-text">
+                                التشبيه هو مقارنة شيء بشيء آخر لإظهار صفة مشتركة بينهما.
+                                مثال: "كأن النجوم عيون تراقب الليل"
+                            </p>
+                        </div>
+                        
+                        <div class="example-verse">
+                            <h4>مثال من الشعر البدوي:</h4>
+                            <div class="poetry-example" id="example-verse">
+                                "كأن الصحراء بحر من الذهب والرمال تموج كالأمواج في الليل"
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-exercise">
+                        <h4>تمرين تفاعلي:</h4>
+                        <div class="exercise-content" id="exercise-content">
+                            <p id="exercise-question">أكمل التشبيه: "القمر في السماء كأنه ______"</p>
+                            <div class="exercise-options">
+                                <button class="option-btn" data-answer="correct">لؤلؤة بيضاء</button>
+                                <button class="option-btn" data-answer="wrong">شمس صغيرة</button>
+                                <button class="option-btn" data-answer="wrong">نجم كبير</button>
+                            </div>
+                        </div>
+                        
+                        <div id="exercise-feedback" style="display: none;">
+                            <p id="feedback-text"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lesson-navigation">
+                    <button id="prev-lesson-btn" disabled>الدرس السابق</button>
+                    <span id="lesson-progress">الدرس 1 من 4</span>
+                    <button id="next-lesson-btn">الدرس التالي</button>
+                </div>
+                
+                <div class="learning-progress">
+                    <h4>تقدمك في التعلم:</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="achievements">
+                        <span class="achievement" id="simile-badge">🎭 التشبيه</span>
+                        <span class="achievement locked" id="rhyme-badge">🎵 القافية</span>
+                        <span class="achievement locked" id="meter-badge">⚖️ الوزن</span>
+                        <span class="achievement locked" id="master-badge">👑 شاعر الصحراء</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/stage4.js"></script>
+</body>
+</html>
+ -->
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرحلة 4: شاعر الصحراء</title>
+    <link rel="stylesheet" href="/static/css/game.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <button onclick="window.location.href='/'" class="back-button">← العودة</button>
+            <h1>🎓 شاعر الصحراء</h1>
+            <div class="points-display">⭐ <span id="score-display">0</span></div>
+        </header>
+
+        <main class="stage-content">
+            <div class="question-card">
+                <h2>تعلم تقنيات الشعر العربي</h2>
+                <div class="verse-display" style="background: none; border: none; padding: 0;">
+                    <div id="learning-game">
+                        <div class="game-instruction">
+                            <p>اكتشف أسرار التشبيه والقافية والوزن في الشعر البدوي</p>
+                        </div>
+                        <div class="lesson-content">
+                            <div class="current-lesson">
+                                <h3 id="lesson-title">التشبيه في الشعر</h3>
+                                <div class="lesson-explanation">
+                                    <p id="lesson-text">
+                                        التشبيه هو مقارنة شيء بشيء آخر لإظهار صفة مشتركة بينهما.
+                                        مثال: "كأن النجوم عيون تراقب الليل"
+                                    </p>
+                                </div>
+                                <div class="example-verse" style="margin-top:20px;">
+                                    <h4>مثال من الشعر البدوي:</h4>
+                                    <div class="verse-text" id="example-verse">
+                                        "كأن الصحراء بحر من الذهب والرمال تموج كالأمواج في الليل"
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="interactive-exercise" style="margin-top:30px;">
+                                <h4>تمرين تفاعلي:</h4>
+                                <div class="exercise-content" id="exercise-content">
+                                    <p id="exercise-question">أكمل التشبيه: "القمر في السماء كأنه ______"</p>
+                                    <div class="options-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:0;">
+                                        <button class="option-btn option-button" data-answer="correct">لؤلؤة بيضاء</button>
+                                        <button class="option-btn option-button" data-answer="wrong">شمس صغيرة</button>
+                                        <button class="option-btn option-button" data-answer="wrong">نجم كبير</button>
+                                    </div>
+                                </div>
+                                <div id="exercise-feedback" class="feedback" style="display: none;">
+                                    <p id="feedback-text"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="options-grid" style="grid-template-columns: repeat(2, 1fr); margin-top:20px;">
+                            <button id="prev-lesson-btn" class="option-button" disabled>الدرس السابق</button>
+                            <button id="next-lesson-btn" class="option-button">الدرس التالي</button>
+                        </div>
+                        <div class="feedback"></div>
+                        <div class="progress-bar" style="margin-top:20px;">
+                            <div class="progress-fill" id="progress-fill"></div>
+                            <span id="lesson-progress">الدرس 1 من 4</span>
+                            <div class="achievements" style="margin-top:10px;">
+                                <span class="achievement" id="simile-badge">🎭 التشبيه</span>
+                                <span class="achievement locked" id="rhyme-badge">🎵 القافية</span>
+                                <span class="achievement locked" id="meter-badge">⚖️ الوزن</span>
+                                <span class="achievement locked" id="master-badge">👑 شاعر الصحراء</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/stage4.js"></script>
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرحلة الرابعة: شاعر الصحراء</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <button onclick="goHome()" class="back-button">← العودة</button>
+            <h1>🎓 شاعر الصحراء</h1>
+            <div class="points-display">⭐ <span id="stagePoints">0</span></div>
+        </header>
+
+        <main class="stage-content">
+            <div class="question-card">
+                <h2 id="lesson-title">تعلم تقنيات الشعر العربي</h2>
+                <p id="lesson-subtitle">اكتشف أسرار التشبيه والقافية والوزن في الشعر البدوي</p>
+                
+                <div class="verse-display">
+                    <h3 id="technique-name">التشبيه في الشعر</h3>
+                    <p id="lesson-explanation" class="verse-text">
+                        التشبيه هو مقارنة شيء بشيء آخر لإظهار صفة مشتركة بينهما.
+                        يستخدم الشعراء التشبيه لجعل المعنى أوضح وأجمل.
+                    </p>
+                </div>
+
+                <div class="verse-display" style="margin-top: 20px;">
+                    <h4>مثال من الشعر البدوي:</h4>
+                    <p id="example-verse" class="verse-text">
+                        "كأن النجوم عيون تراقب الليل، والقمر وجه حبيب يضيء الطريق"
+                    </p>
+                </div>
+
+                <div class="interactive-exercise" style="margin-top: 30px;">
+                    <h4>🎯 تمرين تفاعلي</h4>
+                    <div class="exercise-content">
+                        <div class="question-highlight">
+                            <p id="exercise-question">أكمل التشبيه: "الصحراء في الليل كأنها ______"</p>
+                        </div>
+                        
+                        <div class="options-grid" id="optionsGrid">
+                            <button class="option-button" data-answer="correct">بحر من الظلام</button>
+                            <button class="option-button" data-answer="wrong">شمس صغيرة</button>
+                            <button class="option-button" data-answer="wrong">سماء زرقاء</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+            </div>
+
+            <!-- Navigation buttons back to original position -->
+            <div class="lesson-navigation-section">
+                <button onclick="previousLesson()" class="nav-button prev-button" id="prevButton" disabled>
+                    <span class="nav-arrow">❮</span>
+                    <span>الدرس السابق</span>
+                </button>
+                
+                <div class="lesson-indicator">
+                    <span id="current-lesson-name">التشبيه في الشعر</span>
+                </div>
+                
+                <button onclick="nextLesson()" class="nav-button next-button" id="nextButton">
+                    <span>الدرس التالي</span>
+                    <span class="nav-arrow">❯</span>
+                </button>
+            </div>
+
+            <!-- Progress bar positioned directly above achievements -->
+            <div class="progress-bar">
+                <h4>تقدمك الإجمالي في المرحلة</h4>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width: 75%;"></div>
+                </div>
+                <span id="lesson-progress">الدرس 3 من 4 - مكتمل 75%</span>
+            </div>
+
+            <div class="achievements-section">
+                <div class="question-card">
+                    <h4>🏆 الإنجازات المحققة</h4>
+                    <div class="options-grid" style="grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                        <div class="achievement unlocked" id="simile-badge">🎭 التشبيه</div>
+                        <div class="achievement unlocked" id="rhyme-badge">🎵 القافية</div>
+                        <div class="achievement unlocked" id="meter-badge">⚖️ الوزن</div>
+                        <div class="achievement locked" id="master-badge">👑 شاعر الصحراء</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentLesson = 0;
+        let totalLessons = 4;
+        let stagePoints = 0;
+
+        const lessons = [
+            {
+                title: "التشبيه في الشعر",
+                explanation: "التشبيه هو مقارنة شيء بشيء آخر لإظهار صفة مشتركة بينهما. يستخدم الشعراء التشبيه لجعل المعنى أوضح وأجمل.",
+                example: "كأن النجوم عيون تراقب الليل، والقمر وجه حبيب يضيء الطريق",
+                exercise: {
+                    question: "أكمل التشبيه: 'الصحراء في الليل كأنها ______'",
+                    options: [
+                        { text: "بحر من الظلام", correct: true },
+                        { text: "شمس صغيرة", correct: false },
+                        { text: "سماء زرقاء", correct: false }
+                    ]
+                }
+            },
+            {
+                title: "القافية في الشعر",
+                explanation: "القافية هي تكرار صوت معين في نهاية البيت الشعري لإعطاء موسيقى وإيقاع للقصيدة.",
+                example: "يا ليل الصحراء طولك مرهق، والنجوم حولك ترقص وتشرق",
+                exercise: {
+                    question: "اختر القافية الصحيحة: 'أحب الصحراء وأهوى الغروب، والنجوم تضيء ______'",
+                    options: [
+                        { text: "الدروب", correct: true },
+                        { text: "الليل", correct: false },
+                        { text: "السماء", correct: false }
+                    ]
+                }
+            },
+            {
+                title: "الوزن في الشعر",
+                explanation: "الوزن هو الإيقاع الموسيقي للبيت الشعري، ويأتي من تكرار التفاعيل بنظام معين.",
+                example: "فعولن مفاعيلن فعولن مفاعيلن - وزن بحر الطويل",
+                exercise: {
+                    question: "أي من هذه الأبيات له وزن صحيح؟",
+                    options: [
+                        { text: "يا ليل الصب متى غدك", correct: true },
+                        { text: "الليل طويل والنهار قصير", correct: false },
+                        { text: "النجوم في السماء", correct: false }
+                    ]
+                }
+            },
+            {
+                title: "مراجعة شاملة",
+                explanation: "الآن تعلمت التشبيه والقافية والوزن! هذه هي أساسيات الشعر العربي الجميل.",
+                example: "كأن النجوم أعين الليل ترمق، والقمر في الأفق يضيء ويشرق",
+                exercise: {
+                    question: "ما العنصر الشعري المستخدم في: 'كأن القمر درة بيضاء'؟",
+                    options: [
+                        { text: "التشبيه", correct: true },
+                        { text: "القافية", correct: false },
+                        { text: "الوزن", correct: false }
+                    ]
+                }
+            }
+        ];
+
+        function loadLesson(index) {
+            const lesson = lessons[index];
+            document.getElementById('technique-name').textContent = lesson.title;
+            document.getElementById('lesson-explanation').textContent = lesson.explanation;
+            document.getElementById('example-verse').textContent = lesson.example;
+            document.getElementById('exercise-question').textContent = lesson.exercise.question;
+            
+            // Update lesson indicator
+            document.getElementById('current-lesson-name').textContent = lesson.title;
+            
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = '';
+            lesson.exercise.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option.text;
+                button.onclick = () => checkAnswer(option.correct, button);
+                optionsGrid.appendChild(button);
+            });
+
+            // Update navigation buttons
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+            
+            if (prevButton) {
+                prevButton.disabled = index === 0;
+            }
+            
+            if (nextButton) {
+                nextButton.disabled = index === totalLessons - 1;
+            }
+
+            document.getElementById('lesson-progress').textContent = `الدرس ${index + 1} من ${totalLessons}`;
+            document.getElementById('progressFill').style.width = `${((index + 1) / totalLessons) * 100}%`;
+            
+            // Update achievements
+            updateAchievements(index);
+        }
+
+        function checkAnswer(isCorrect, button) {
+            const feedback = document.getElementById('feedback');
+            const optionButtons = document.querySelectorAll('#optionsGrid .option-button');
+            
+            // Only disable the option buttons, not navigation buttons
+            optionButtons.forEach(btn => btn.disabled = true);
+            
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.innerHTML = '<div class="success">✓ ممتاز! إجابة صحيحة</div>';
+                stagePoints += 10;
+                document.getElementById('stagePoints').textContent = stagePoints;
+            } else {
+                button.classList.add('wrong');
+                feedback.innerHTML = '<div class="error">✗ إجابة خاطئة، حاول مرة أخرى</div>';
+            }
+        }
+
+        function nextLesson() {
+            if (currentLesson < totalLessons - 1) {
+                currentLesson++;
+                loadLesson(currentLesson);
+                document.getElementById('feedback').innerHTML = '';
+            }
+        }
+
+        function previousLesson() {
+            if (currentLesson > 0) {
+                currentLesson--;
+                loadLesson(currentLesson);
+                document.getElementById('feedback').innerHTML = '';
+            }
+        }
+
+        function updateAchievements(lessonIndex) {
+            const achievements = ['simile-badge', 'rhyme-badge', 'meter-badge', 'master-badge'];
+            achievements.forEach((id, index) => {
+                const badge = document.getElementById(id);
+                if (index <= lessonIndex) {
+                    badge.classList.remove('locked');
+                    badge.classList.add('unlocked');
+                } else {
+                    badge.classList.remove('unlocked');
+                    badge.classList.add('locked');
+                }
+            });
+        }
+
+        function goHome() {
+            window.location.href = '/';
+        }
+
+        // Load first lesson on page load
+        loadLesson(currentLesson);
+    </script>
+</body>
+</html>
